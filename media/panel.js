@@ -107,8 +107,6 @@
     }
   });
 
-  // Les horodatages sont absolus, donc les durees se recalculent ici sans
-  // repasser par l'extension ni relire le disque.
   setInterval(render, 1000);
   vscode.postMessage({ type: 'ready' });
 }());

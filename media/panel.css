@@ -1,6 +1,3 @@
-/* Tout vient des variables VS Code : un panneau qui impose ses propres
-   couleurs jure avec l'editeur des que l'utilisateur change de theme. */
-
 :root {
   --gap: 10px;
   --rail: 2px;
@@ -19,7 +16,6 @@ body {
 }
 
 .session {
-  /* Meme traitement que les entetes de section natifs de VS Code. */
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -54,8 +50,6 @@ body {
   border-radius: var(--radius);
 }
 
-/* Le rail porte l'etat : c'est la seule question qu'on se pose devant ce
-   panneau, est-ce que ca avance ou est-ce que c'est bloque. */
 .agent::before {
   content: '';
   position: absolute;
@@ -134,8 +128,6 @@ body {
   font-size: 0.9em;
 }
 
-/* Le point ne pulse que tant que l'agent ecrit encore : une animation qui
-   tourne en permanence finit par ne plus rien signaler. */
 .live {
   display: inline-block;
   width: 5px;

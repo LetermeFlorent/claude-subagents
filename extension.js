@@ -121,8 +121,6 @@ function statOf(p) {
   try { return fs.statSync(p); } catch (_) { return null; }
 }
 
-// Les lignes d'un .jsonl s'ajoutent a la fin : une fois les trois champs lus,
-// l'en-tete ne bougera plus, et relire 256 Ko a chaque tick ne sert a rien.
 function headFields(p, st) {
   const s = st || statOf(p);
   if (!s) return EMPTY_HEAD;
@@ -355,7 +353,6 @@ function bgAgents() {
 }
 
 const REMOTE_SCRIPT = [
-  // stat -c est GNU, stat -f est BSD : un hote macOS ou *BSD ne repond qu'au second.
   'mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }',
   'now=$(date +%s)',
   'find "$HOME/.claude/projects" -maxdepth 6 -name \'*.meta.json\' 2>/dev/null | while IFS= read -r f; do',
@@ -507,8 +504,6 @@ function placeholderFor() {
 }
 
 function openAgent(a) {
-  // La commande est aussi joignable sans argument si elle remonte dans la
-  // palette : mieux vaut ne rien faire que jeter.
   if (!a) return;
   if (!a.file) {
     vscode.window.showInformationMessage('Agent distant : aucun transcript en local.');
@@ -558,9 +553,6 @@ function tick() {
 }
 
 function showList() {
-  // Le panneau reste ouvert quand le focus part ailleurs, contrairement au
-  // QuickPick : quand il est actif, le compteur y renvoie plutot que de
-  // rouvrir une liste qui se refermera au premier clic a cote.
   if (panelMode()) {
     vscode.commands.executeCommand('claudeSubagents.panel.focus');
     return;
@@ -588,7 +580,6 @@ function showList() {
     qp.dispose();
     scheduled();
   });
-  // Les durees se recalculent sans relire le disque : seul l'ecart a `started` change.
   pickerTimer = setInterval(function () {
     const active = qp.activeItems[0];
     const keep = active && active.agent ? active.agent.id : null;
@@ -679,8 +670,6 @@ class PanelProvider {
     if (!this.view) return;
     this.view.webview.postMessage({ type: 'agents', agents: lastAgents.map(agentPayload) });
     const n = lastAgents.length;
-    // Remettre `badge` a undefined laisse l'ancien chiffre colle sur l'icone
-    // (VS Code 1.136). Un badge a zero, lui, ne s'affiche pas du tout.
     this.view.badge = {
       value: n,
       tooltip: n ? n + ' agent' + (n > 1 ? 's' : '') + ' actif' + (n > 1 ? 's' : '') : 'Aucun agent actif'

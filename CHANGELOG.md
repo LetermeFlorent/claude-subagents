@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 - 2026-09-17
+
+Nothing changes for anyone using the extension: the source no longer carries
+comments, and that is the whole release.
+
 ## 0.6.2 - 2026-09-04
 
 - Fixed: the activity bar badge kept the previous count once the last agent
